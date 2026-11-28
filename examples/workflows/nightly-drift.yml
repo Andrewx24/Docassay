@@ -40,7 +40,7 @@ jobs:
           The failure lines are in this workflow run.
           EOF
           )"
-          existing="$(gh issue list --state open --search 'docassay: vendor drift in:title' --json number --jq '.[0].number')"
+          existing="$(gh issue list --state open --search 'in:title "docassay: vendor drift"' --json number --jq '.[0].number // empty')"
           if [[ -n "$existing" ]]; then
             gh issue comment "$existing" --body "$body"
           else
@@ -49,4 +49,12 @@ jobs:
 
       - name: Fail on setup or parser errors
         if: steps.check.outputs.exit_code != '0' && steps.check.outputs.exit_code != '1'
-        run: exit "${{ steps.check.outputs.exit_code }}"
+        env:
+          EXIT_CODE: ${{ steps.check.outputs.exit_code }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$EXIT_CODE" =~ ^[0-9]+$ ]]; then
+            echo "docassay did not report an exit code. Check the setup logs."
+            exit 1
+          fi
+          exit "$EXIT_CODE"

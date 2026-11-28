@@ -202,6 +202,26 @@ def test_check_snippet_passes_on_golden(tmp_path: Path) -> None:
     assert "0 regressions" in completed.stdout
 
 
+def test_nightly_workflow_opens_an_issue_on_regression() -> None:
+    text = (ROOT / "examples" / "workflows" / "nightly-drift.yml").read_text(encoding="utf-8")
+    loaded = yaml.safe_load(text)
+    assert isinstance(loaded, dict)
+    assert loaded["permissions"]["issues"] == "write"
+    job = loaded["jobs"]["drift"]
+    check = job["steps"][1]
+    assert check["uses"] == "Andrewx24/Docassay/action@v0"
+    assert check["continue-on-error"] is True
+    assert check["with"]["command"] == "check"
+    assert check["with"]["args"] == "--refresh"
+    script = job["steps"][2]["run"]
+    assert 'in:title "docassay: vendor drift"' in script
+    assert ".number // empty" in script
+    assert "gh issue create" in script
+    assert "gh issue comment" in script
+    fail = job["steps"][3]["run"]
+    assert 'exit "$EXIT_CODE"' in fail
+
+
 def test_pull_request_workflow_runs_check_and_comments() -> None:
     text = (ROOT / "examples" / "workflows" / "pr-check.yml").read_text(encoding="utf-8")
     loaded = yaml.safe_load(text)
