@@ -59,12 +59,13 @@ Docassay/
 ├── action/                    # composite GitHub Action (Andrewx24/Docassay/action@v0)
 ├── examples/workflows/        # pr-check.yml and nightly-drift.yml
 ├── docs/                      # this Docusaurus site
+├── web/                       # marketing homepage (Next.js, TypeScript, Tailwind)
 ├── scripts/
 │   ├── gen-types.sh           # spec/ → python/src/docassay/models + js/src/models
 │   ├── sync-version.sh        # VERSION → pyproject.toml + package.json
 │   └── parity.sh              # run both packages on spec/fixtures and diff
 └── .github/workflows/
-    ├── ci.yml                 # lint, typecheck, test, spec drift, parity
+    ├── ci.yml                 # lint, typecheck, test, spec drift, parity, homepage
     ├── docs.yml               # build + deploy docs to GitHub Pages
     └── release.yml            # tag v* → PyPI + npm
 ```

@@ -71,6 +71,7 @@ Run the docs site locally with `cd docs && npm install && npm start`.
 | `action/` | GitHub Action that runs `docassay check` and comments on the pull request |
 | `examples/workflows/` | Pull request and nightly drift workflow examples |
 | `docs/` | Docusaurus documentation site |
+| `web/` | Marketing homepage (Next.js, TypeScript, Tailwind CSS) |
 
 ## License
 
