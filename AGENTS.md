@@ -56,6 +56,10 @@ npm run lint && npm run typecheck && npm test && npm run build
 
 # Docs (from docs/), only when docs change
 npm ci && npm run build
+
+# Homepage (from web/), only when the homepage changes
+npm ci
+npm run lint && npm run typecheck && npm run build && npm test
 ```
 
 Scripts that do not exist yet are created by their Linear issue (see the build plan).
